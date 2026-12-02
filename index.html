@@ -745,6 +745,32 @@ h1{
   .row{grid-template-columns:1fr}
 }
 
+/* ---------- รอบ 3: ช่องที่ยังรอข้อมูลจากชีต (ขีดเส้นประสีส้มให้เห็นชัด) ---------- */
+.tbd{
+  outline:1.5px dashed #F0A040;
+  outline-offset:2px;
+  border-radius:4px;
+  color:#FFC98A !important;
+}
+.ev-item.tbd-item{border-style:dashed;border-color:#F0A040}
+
+/* ของรางวัลชิ้นเดียว = รูปใหญ่ (ขยายตัดขอบว่างของไฟล์รูป) */
+.ev-pic{display:grid;place-items:center}
+.ev-item.solo{flex-direction:row;text-align:left;gap:18px;padding:14px 18px}
+.ev-item.solo .ev-pic{flex:0 0 auto;width:120px;height:120px;overflow:hidden}
+.ev-item.solo img,.ev-item.solo:hover img{width:120px;height:120px;transform:scale(1.8) translateY(2.5%);filter:none}
+.ev-item.solo span{font-size:15px;color:var(--txt)}
+.ev-item.solo b{font-size:14px}
+
+/* ป้ายโหมดทดลอง — เห็นเฉพาะตอนเปิดไฟล์บนเครื่อง */
+.demo-ribbon{
+  position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;
+  padding:7px 16px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;
+  color:#1A0E00;background:#F0A040;
+  box-shadow:0 8px 24px -8px rgba(0,0,0,.8);
+}
+.demo-ribbon small{font-weight:500;opacity:.8;margin-left:6px}
 </style>
 </head>
 <body>
@@ -757,8 +783,8 @@ h1{
     <div class="art-scrim"></div>
     <div class="art-head">
       <img class="art-logo" src="assets/logo.webp" alt="Tree of Savior M Extreme">
-      <h2 class="art-kicker">FLASH BACK<span>PRE-ORDER</span></h2>
-      <div class="art-badge"><i></i>2 – 8 พฤศจิกายน 2026</div>
+      <h2 class="art-kicker"><b id="x-title" style="font-weight:inherit"></b><span id="x-sub"></span></h2>
+      <div class="art-badge"><i></i><span id="x-dates"></span></div>
     </div>
   </section>
 
@@ -772,51 +798,26 @@ h1{
       <h1>ตรวจสอบสิทธิ์ Pre-Order</h1>
       <p class="lead">
         กรอก Username (EXEID) และ AID ของท่านให้ตรงกับที่ใช้ในเกม
-        เพื่อตรวจสอบว่าท่านได้รับสิทธิ์แลกซื้อ Costume ในแคมเปญนี้หรือไม่
+        เพื่อตรวจสอบว่าท่านได้รับสิทธิ์แลกซื้อของรางวัลในแคมเปญนี้หรือไม่
       </p>
 
       <div class="ev">
-        <span class="ev-h">ของรางวัล — เหมือนกันทุกระดับ</span>
-        <div class="ev-items">
-          <div class="ev-item">
-            <img src="https://cdn.exe.in.th/marketing/tosm/images/item_icon/icon_item_helmet_guilty_m.png" alt="">
-            <span>Giltine Follower Hood (Male)<b>x1</b></span>
-          </div>
-          <div class="ev-item">
-            <img src="https://cdn.exe.in.th/marketing/tosm/images/item_icon/icon_item_helmet_guilty_f.png" alt="">
-            <span>Giltine Hood (Female)<b>x1</b></span>
-          </div>
-          <div class="ev-item">
-            <img src="https://cdn.exe.in.th/marketing/tosm/images/item_icon/icon_item_guilty_uniform01_f.png" alt="">
-            <span>Giltine Follower's Costume<b>x1</b></span>
-          </div>
-          <div class="ev-item">
-            <img src="https://cdn.exe.in.th/marketing/tosm/images/item_icon/icon_item_wing_guilty.png" alt="">
-            <span>Giltine Wing<b>x1</b></span>
-          </div>
-        </div>
+        <span class="ev-h" id="x-items-h"></span>
+        <div class="ev-items" id="x-items"></div>
       </div>
 
       <div class="ev">
         <span class="ev-h">ราคาแลกซื้อ — ยิ่งใช้จ่ายมาก ยิ่งจ่ายน้อย</span>
-        <table class="ev-rate">
-          <tr><th>ระดับสิทธิ์</th><th>ราคาแลกซื้อ</th></tr>
-          <tr><td>Platinum</td><td>3,000 SP</td></tr>
-          <tr><td>Gold</td><td>5,000 SP</td></tr>
-          <tr><td>Bronze</td><td>7,000 SP</td></tr>
-        </table>
+        <table class="ev-rate" id="x-rate"></table>
         <p class="ev-cond" style="margin-top:9px">
-          ระบบแบ่งระดับจากยอดใช้จ่ายสะสมในเดือนตุลาคม 2026
+          ระบบแบ่งระดับจากยอดใช้จ่ายสะสมใน<span id="x-month1"></span>
           <b>ราคาของท่านจะแสดงให้เห็นทันทีหลังตรวจสอบสิทธิ์ผ่าน</b>
         </p>
       </div>
 
       <div class="ev">
         <span class="ev-h">เงื่อนไขการ Pre-Order</span>
-        <p class="ev-cond">
-          ผู้เล่นได้ทำการซื้อแพ็ก TP &amp; Gold คุ้มทุกวัน I หรือ TP &amp; Gold คุ้มทุกวัน II
-          <b>รวมครบ 990 บาทขึ้นไป</b> ในเดือนตุลาคม 2026
-        </p>
+        <p class="ev-cond" id="x-cond"></p>
       </div>
 
       <details class="ev-more">
@@ -826,7 +827,7 @@ h1{
           <ol>
             <li>ตรวจสอบสิทธิ์และราคาแลกซื้อของท่านที่หน้านี้</li>
             <li>หากมีสิทธิ์ ให้ยืนยันตัวตนโดยกรอก Server, Family Name, Email และเบอร์โทร</li>
-            <li>เติม Seed Point ในไอดีที่มีสิทธิ์ ให้ครบตามราคาแลกซื้อของท่าน</li>
+            <li>เติม Seed Point ในไอดีที่มีสิทธิ์ ให้ครบตามราคาแลกซื้อของท่าน ก่อน <b id="x-deduct1"></b></li>
             <li>ระบบหัก SP อัตโนมัติ แล้วรับของได้ที่หัวข้อ “รับรางวัล” บนหน้าเว็บสมาชิก</li>
           </ol>
 
@@ -863,14 +864,7 @@ h1{
         <div class="state-icon soft">?</div>
         <h1 id="fail-title">ยังไม่พบข้อมูลของท่าน</h1>
         <p class="lead" id="fail-lead">ลองตรวจสอบ Username (EXEID) และ AID อีกครั้งนะครับ</p>
-
-        <div class="callout" id="fail-tips">
-          กรุณาตรวจสอบอีกครั้งว่า<br>
-          • สะกด Username และ AID ถูกต้องครบถ้วน<br>
-          • ไม่มีช่องว่างหรืออักขระเกินติดมาตอนคัดลอก<br>
-          • เป็นไอดีเดียวกับที่ซื้อแพ็กในเดือนตุลาคม
-        </div>
-
+        <div class="callout" id="fail-tips"></div>
         <button class="btn" type="button" data-go="check">ลองใหม่อีกครั้ง</button>
       </div>
 
@@ -890,7 +884,6 @@ h1{
         กรุณาแจ้งข้อมูลเพื่อยืนยันความเป็นเจ้าของไอดี
       </p>
 
-      <!-- ยอดที่ต้องจ่าย — เติมค่าอัตโนมัติจาก Tier ของผู้เล่น -->
       <div class="pricebox">
         <div class="pricebox-top">
           <span>Tier ของท่าน</span>
@@ -902,7 +895,7 @@ h1{
           <span id="p-baht">-</span>
         </div>
         <p class="pricebox-note">
-          กรุณาเติม Seed Point ให้ครบก่อน <b>9 พฤศจิกายน 2026 เวลา 12.00 น.</b>
+          กรุณาเติม Seed Point ให้ครบก่อน <b id="x-deduct2"></b>
           ระบบจะหักอัตโนมัติ หากยอดไม่พอถือว่าสละสิทธิ์
         </p>
       </div>
@@ -915,14 +908,7 @@ h1{
       <div class="row">
         <div class="field" id="fw-server">
           <label for="g-server">Server ที่เล่น</label>
-          <select id="g-server">
-            <option value="">เลือก Server</option>
-            <option>Austeja</option>
-            <option>Vakarine</option>
-            <option>Giltine</option>
-            <option>Laima</option>
-            <option>Jurate</option>
-          </select>
+          <select id="g-server"><option value="">เลือก Server</option></select>
         </div>
         <div class="field" id="fw-family">
           <label for="g-family">Family Name</label>
@@ -967,7 +953,7 @@ h1{
 
         <div class="refbox">
           <small>เลขอ้างอิง</small>
-          <strong id="done-ref">FBPO2-0042</strong>
+          <strong id="done-ref">-</strong>
         </div>
 
         <div class="summary">
@@ -983,19 +969,18 @@ h1{
         <div class="callout warn">
           <b>ขั้นตอนต่อไป — สำคัญมาก</b><br>
           กรุณาเติมเงินจำนวน <b id="done-need">-</b> ไว้ในไอดีของท่าน
-          ระบบจะหักอัตโนมัติในวันที่ <b>9 พฤศจิกายน เวลา 12.00 น.</b>
+          ระบบจะหักอัตโนมัติในวันที่ <b id="x-deduct3"></b>
         </div>
 
         <div class="alert-red">
           หากยอด Seed Point ไม่เพียงพอ จะถือว่าการ Pre-Order ถูกยกเลิกทันที<br>
-          ในวันที่ 9 พฤศจิกายน 12.00 น. เป็นต้นไป
+          ในวันที่ <span id="x-deduct4"></span> เป็นต้นไป
         </div>
 
         <button class="btn ghost" type="button" id="btn-slip">⬇ ดาวน์โหลดหลักฐานการลงทะเบียน</button>
-
       </div>
 
-      <p class="foot">รับ Costume ได้ที่หัวข้อ “รับรางวัล” ในหน้าระบบสมาชิกบนเว็บไซต์</p>
+      <p class="foot">รับของรางวัลได้ที่หัวข้อ “รับรางวัล” ในหน้าระบบสมาชิกบนเว็บไซต์</p>
     </div>
 
   </section>
@@ -1005,39 +990,153 @@ h1{
 (function () {
   'use strict';
 
-  /* ============================================================
-     ตั้งค่าการเชื่อมต่อ Supabase
-     โปรเจกต์ tosm-reward · schema preorder
-     คีย์นี้เป็น publishable key เปิดเผยได้ ไม่มีสิทธิ์อ่านตารางใด ๆ
-     เรียกได้แค่ 2 ฟังก์ชันที่เปิดไว้เท่านั้น
-     ============================================================ */
+  /* ================================================================
+     ★★★ รอบ 3 — แก้ข้อมูลกิจกรรมที่นี่ที่เดียว ★★★
+     ทุกข้อความบนหน้าเว็บ (รวมถึงภาพหลักฐานที่ผู้เล่นดาวน์โหลด) ดึงจากกล่องนี้
+     ค่าที่มี "[รอยืนยัน]" = ยังต้องยืนยันกับทีม จะขึ้นกรอบส้มบนหน้าเว็บ
+     ห้ามอัปขึ้น GitHub จนกว่าไม่มี "[รอยืนยัน]" และ tbd: true เหลืออยู่เลย
+     ================================================================ */
+  var EVENT = {
+    round:      3,
+    refPrefix:  'FBPO3',                       // เลขอ้างอิง เช่น FBPO3-0042 (ตั้งในฐานข้อมูลด้วย)
+
+    title:      'FLASH BACK',                  // หัวข้อใหญ่ฝั่งซ้าย
+    subtitle:   'PRE-ORDER',
+    dates:      '2 – 6 ธันวาคม 2026',       // เช่น '7 – 13 ธันวาคม 2026'
+    deductAt:   '7 ธันวาคม 2026 เวลา 12.00 น.', // เช่น '14 ธันวาคม 2026 เวลา 12.00 น.'
+    spendMonth: 'เดือนพฤศจิกายน 2026',
+
+    /* เงื่อนไขการได้สิทธิ์ (ใส่ <b>…</b> เพื่อทำตัวหนาได้) */
+    condition:  'ผู้เล่นได้ทำการซื้อแพ็ก TP &amp; Gold คุ้มทุกวัน I หรือ TP &amp; Gold คุ้มทุกวัน II <b>รวมครบ 990 บาทขึ้นไป</b> ในเดือนพฤศจิกายน 2026',
+
+    /* ของรางวัล — icon คือชื่อไฟล์ใน CDN โฟลเดอร์ item_icon/ (เว้นว่างได้ถ้ายังไม่มี) */
+    rewardLabel: 'Assistant Robot Dog Mecha-Pad x1',     // โชว์ในหน้าสำเร็จ เช่น 'Costume: Giltine (4 ชิ้น)'
+    itemsSameForAllTiers: true,
+    items: [
+      { name: 'Assistant Robot Dog Mecha-Pad', qty: 1, icon: 'assets/robot-dog.webp' }   // Item ID 1320170
+    ],
+
+    /* ราคาแต่ละระดับ (Seed Point) — 1 บาท = 10 SP คำนวณบาทให้อัตโนมัติ
+       ชื่อระดับต้องตรงกับ tier_name ในฐานข้อมูล
+       Platinum 300 / Gold 500 / Bronze 700 บาท */
+    tiers: [
+      { name: 'Platinum', seed: 3000 },
+      { name: 'Gold',     seed: 5000 },
+      { name: 'Bronze',   seed: 7000 }
+    ],
+
+    servers: ['Austeja', 'Vakarine', 'Giltine', 'Laima', 'Jurate']
+  };
+  /* ================================================================ */
+
+  var CDN = 'https://cdn.exe.in.th/marketing/tosm/images/item_icon/';
   var API = 'https://tkwxdohgqinldpvdkqnt.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_WJ2m36sC0wzUxLHAUiE4kw_bhybHasU';
 
-  /* ============================================================
-     แพ็กเกจ 3 Tier — ระบบดึงจากชีต ผู้เล่นเลือกเองไม่ได้
-     ของรางวัลเหมือนกันทุก Tier — Tier เป็นส่วนลด ยิ่งซื้อเยอะยิ่งจ่ายถูก
-     Platinum  กลุ่มใช้จ่ายสูง    จ่าย 300 บาท = 3,000 SP  (ถูกที่สุด)
-     Gold      กลุ่มใช้จ่ายกลาง   จ่าย 500 บาท = 5,000 SP
-     Bronze    กลุ่มเริ่มต้น      จ่าย 700 บาท = 7,000 SP  (ราคาเต็ม)
-     อัตรา 1 บาท = 10 Seed Point
-     ============================================================ */
-  var REWARD = 'Costume: Giltine (4 ชิ้น)';
-  var TIERS = {
-    Platinum: { seed: '3,000 Seed Point', baht: '300 บาท', off: '' },
-    Gold:     { seed: '5,000 Seed Point', baht: '500 บาท', off: '' },
-    Bronze:   { seed: '7,000 Seed Point', baht: '700 บาท', off: '' }
-  };
-
   var $ = function (id) { return document.getElementById(id); };
+  var isTbd = function (s) { return /\[รอ/.test(String(s)); };
+  var num = function (n) { return Number(n).toLocaleString('en-US'); };
+
+  /* ใส่ข้อความ + ขึ้นกรอบส้มถ้ายังรอข้อมูล */
+  function put(el, text, html) {
+    if (typeof el === 'string') el = $(el);
+    if (html) el.innerHTML = text; else el.textContent = text;
+    el.classList.toggle('tbd', isTbd(text));
+  }
+
+  /* ---------- วาดเนื้อหาจาก EVENT ---------- */
+  document.title = EVENT.title + ' ' + EVENT.subtitle + ' — TOSM Extreme';
+  put('x-title', EVENT.title);
+  put('x-sub', EVENT.subtitle);
+  put('x-dates', EVENT.dates);
+  put('x-month1', EVENT.spendMonth);
+  put('x-cond', EVENT.condition, true);
+  ['x-deduct1', 'x-deduct2', 'x-deduct3', 'x-deduct4'].forEach(function (id) { put(id, EVENT.deductAt); });
+  put('x-items-h', EVENT.itemsSameForAllTiers ? 'ของรางวัล — เหมือนกันทุกระดับ' : 'ของรางวัล');
+
+  var PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46"><rect x="3" y="3" width="40" height="40" rx="9" fill="none" stroke="#F0A040" stroke-width="2" stroke-dasharray="5 4"/><text x="23" y="29" font-size="16" text-anchor="middle" fill="#F0A040" font-family="sans-serif">?</text></svg>');
+
+  EVENT.items.forEach(function (it) {
+    var box = document.createElement('div');
+    box.className = 'ev-item' + (isTbd(it.name) || !it.icon ? ' tbd-item' : '');
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = it.icon ? (/^(https?:|assets\/)/.test(it.icon) ? it.icon : CDN + it.icon) : PH;
+    img.onerror = function () { this.onerror = null; this.src = PH; };
+    var sp = document.createElement('span');
+    sp.textContent = it.name;
+    var q = document.createElement('b');
+    q.textContent = 'x' + it.qty;
+    sp.appendChild(q);
+    if (EVENT.items.length === 1) box.className += ' solo';
+    var pic = document.createElement('div');
+    pic.className = 'ev-pic'; pic.appendChild(img);
+    box.appendChild(pic); box.appendChild(sp);
+    $('x-items').appendChild(box);
+  });
+
+  var rate = '<tr><th>ระดับสิทธิ์</th><th>ราคาแลกซื้อ</th></tr>';
+  var TIERS = {};
+  EVENT.tiers.forEach(function (t) {
+    TIERS[t.name] = { seed: num(t.seed) + ' Seed Point', baht: num(t.seed / 10) + ' บาท', tbd: t.tbd };
+    rate += '<tr><td>' + t.name + '</td><td' + (t.tbd ? ' class="tbd"' : '') + '>' + num(t.seed) + ' SP</td></tr>';
+  });
+  $('x-rate').innerHTML = rate;
+
+  EVENT.servers.forEach(function (s) {
+    var o = document.createElement('option');
+    o.textContent = s;
+    $('g-server').appendChild(o);
+  });
+
+  /* ---------- โหมดทดลอง ----------
+     เปิดเองอัตโนมัติเมื่อเปิดไฟล์บนเครื่อง (ไม่ใช่บนเว็บจริง)
+     ไม่ยิงไปฐานข้อมูลเลย ใช้คำตอบปลอมให้กดดูได้ครบทุกหน้า:
+       Username: demo   → มีสิทธิ์ (Platinum)   ·  gold / bronze → ระดับนั้น
+       Username: taken  → ลงทะเบียนไปแล้ว
+       Username: limit  → กดถี่เกิน
+       Username: closed → ยังไม่เปิด
+       อย่างอื่น          → ไม่พบสิทธิ์
+     (AID ใส่อะไรก็ได้) */
+  var DEMO = location.protocol === 'file:' ||
+             /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
+  if (DEMO) {
+    var rb = document.createElement('div');
+    rb.className = 'demo-ribbon';
+    rb.innerHTML = 'โหมดทดลอง — ไม่ได้ต่อฐานข้อมูล<small>ลอง Username: demo / gold / taken / limit / closed</small>';
+    document.body.appendChild(rb);
+  }
+
+  function demoRpc(fn, body) {
+    var u = String(body.p_username || '').toLowerCase();
+    var tierOf = { demo: 'Platinum', gold: 'Gold', bronze: 'Bronze' };
+    var ref = EVENT.refPrefix + '-0042';
+    var res;
+    if (fn === 'preorder_check') {
+      if (tierOf[u])        res = { status: 'eligible', tier_name: tierOf[u] };
+      else if (u === 'taken')  res = { status: 'already_claimed', ref_code: ref, tier_name: 'Gold' };
+      else if (u === 'limit')  res = { status: 'rate_limited' };
+      else if (u === 'closed') res = { status: 'closed' };
+      else                     res = { status: 'no_match' };
+    } else {
+      var d = new Date();
+      res = {
+        status: 'claimed', ref_code: ref, username: body.p_username, aid: body.p_aid,
+        server: body.p_server, tier_name: session.tierName,
+        created_at: d.toLocaleDateString('th-TH') + ' ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+    return new Promise(function (ok) { setTimeout(function () { ok(res); }, 450); });
+  }
+
+  /* ---------- ระบบเดิมจากรอบ 2 (ไม่ได้แก้ตรรกะ) ---------- */
   var screens = ['check', 'fail', 'form', 'done'];
   var session = { username: '', aid: '', tier: null, tierName: null };
 
-  function tierInfo(name) {
-    return TIERS[name] || { seed: '-', baht: '-', off: '' };
-  }
+  function tierInfo(name) { return TIERS[name] || { seed: '-', baht: '-' }; }
 
-  /* ปิดชื่อตรงกลาง เช่น PlayerName → Pla***ame */
   function maskName(s) {
     s = String(s || '');
     if (s.length <= 4) return s.charAt(0) + '***';
@@ -1046,9 +1145,7 @@ h1{
   }
 
   function go(name) {
-    screens.forEach(function (s) {
-      $('s-' + s).classList.toggle('on', s === name);
-    });
+    screens.forEach(function (s) { $('s-' + s).classList.toggle('on', s === name); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1066,7 +1163,7 @@ h1{
     (ids || []).forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      void el.offsetWidth;          /* บังคับให้อนิเมชันสั่นเล่นซ้ำได้ทุกครั้ง */
+      void el.offsetWidth;
       el.classList.add('bad');
     });
   }
@@ -1076,8 +1173,8 @@ h1{
     btn.textContent = on ? 'กำลังตรวจสอบ…' : label;
   }
 
-  /* เรียกฟังก์ชันบนฐานข้อมูล */
   function rpc(fn, body) {
+    if (DEMO) return demoRpc(fn, body);
     return fetch(API + fn, {
       method: 'POST',
       headers: {
@@ -1092,19 +1189,15 @@ h1{
     });
   }
 
-  /* ข้อความตามสถานะที่ฐานข้อมูลส่งกลับมา */
   var FAIL = {
     no_match: {
       title: 'ยังไม่พบข้อมูลของท่าน',
       lead:  'ลองตรวจสอบ Username (EXEID) และ AID อีกครั้งนะครับ',
-      tips:  '<b>เงื่อนไขการ Pre-Order</b><br>' +
-             'ผู้เล่นได้ทำการซื้อแพ็ก TP &amp; Gold คุ้มทุกวัน I หรือ ' +
-             'TP &amp; Gold คุ้มทุกวัน II <b>รวมครบ 990 บาทขึ้นไป</b> ' +
-             'ในเดือนตุลาคม 2026<br><br>' +
+      tips:  '<b>เงื่อนไขการ Pre-Order</b><br>' + EVENT.condition + '<br><br>' +
              'หากเข้าเงื่อนไขแล้ว ลองเช็กอีกนิดว่า<br>' +
              '• สะกด Username และ AID ครบถ้วน<br>' +
              '• ไม่มีช่องว่างติดมาตอนคัดลอก<br>' +
-             '• เป็นไอดีเดียวกับที่ซื้อแพ็กในเดือนตุลาคม'
+             '• เป็นไอดีเดียวกับที่ซื้อแพ็กใน' + EVENT.spendMonth
     },
     rate_limited: {
       title: 'ขอพักสักครู่นะครับ',
@@ -1113,8 +1206,7 @@ h1{
     },
     closed: {
       title: 'ยังไม่เปิดให้ลงทะเบียน',
-      lead:  'ระบบเปิดรับ Pre-Order ระหว่างวันที่ '
-             + '2 – 8 พฤศจิกายน 2026',
+      lead:  'ระบบเปิดรับ Pre-Order ระหว่างวันที่ ' + EVENT.dates,
       tips:  'ไว้เจอกันในช่วงเวลาดังกล่าวนะครับ'
     },
     error: {
@@ -1124,19 +1216,19 @@ h1{
     }
   };
 
-  /* เติมยอดที่ต้องจ่ายในหน้าลงทะเบียน ตาม Tier ที่ระบบตรวจเจอ */
   function fillPrice(tierName) {
     var t = tierInfo(tierName);
     $('p-rank').textContent = tierName || '-';
-    $('p-seed').textContent = t.seed;
+    put('p-seed', t.seed);
+    $('p-seed').classList.toggle('tbd', !!t.tbd);
     $('p-baht').textContent = 'เทียบเท่า ' + t.baht;
   }
 
   function showFail(kind) {
     var f = FAIL[kind] || FAIL.error;
     $('fail-title').textContent = f.title;
-    $('fail-lead').textContent  = f.lead;
-    $('fail-tips').innerHTML    = f.tips;
+    put('fail-lead', f.lead);
+    put('fail-tips', f.tips, true);
     go('fail');
   }
 
@@ -1151,16 +1243,14 @@ h1{
     $('done-user').textContent   = d.username || session.username || '-';
     $('done-aid').textContent    = d.aid || session.aid || '-';
     $('done-server').textContent = d.server || '-';
-    var rank = d.tier_name || session.tierName || '-';
-    $('done-rank').textContent   = rank;
-    $('done-tier').textContent   = REWARD;
+    $('done-rank').textContent   = d.tier_name || session.tierName || '-';
+    put('done-tier', EVENT.rewardLabel);
     $('done-seed').textContent   = t.seed + ' (' + t.baht + ')';
     $('done-need').textContent   = t.seed;
     $('done-time').textContent   = d.created_at || '-';
     go('done');
   }
 
-  /* ---------- 1. ตรวจสอบสิทธิ์ ---------- */
   $('btn-check').addEventListener('click', function () {
     var btn  = this;
     var user = $('f-user').value.trim();
@@ -1179,14 +1269,13 @@ h1{
     rpc('preorder_check', { p_username: user, p_aid: aid })
       .then(function (res) {
         busy(btn, false, 'ตรวจสอบสิทธิ์');
-
         if (res.status === 'eligible') {
           session.username = user;
           session.aid = aid;
           session.tier = res.tier;
           session.tierName = res.tier_name;
-          $('g-aid').value = aid;          /* ดึง AID จากหน้าแรกมาใส่ให้เลย */
-          fillPrice(res.tier_name);        /* บอกยอดที่ต้องจ่ายก่อนตัดสินใจ */
+          $('g-aid').value = aid;
+          fillPrice(res.tier_name);
           markBad([]);
           showMsg($('form-msg'), '');
           go('form');
@@ -1206,7 +1295,6 @@ h1{
       });
   });
 
-  /* ---------- 2. ส่งข้อมูลรับสิทธิ์ ---------- */
   var CLAIM_ERR = {
     missing_server:      { msg: 'กรุณากรอก Server ที่เล่น', field: 'fw-server' },
     missing_family_name: { msg: 'กรุณากรอก Family Name', field: 'fw-family' },
@@ -1224,7 +1312,6 @@ h1{
       showMsg($('form-msg'), 'กรุณาเลือก Server ที่เล่น');
       return;
     }
-
     if (!$('g-consent').checked) {
       showMsg($('form-msg'), 'กรุณายอมรับเงื่อนไขการเก็บข้อมูลก่อนยืนยัน');
       return;
@@ -1241,7 +1328,6 @@ h1{
     })
       .then(function (res) {
         busy(btn, false, 'ยืนยันรับสิทธิ์ Pre-Order');
-
         if (res.status === 'claimed') {
           showDone(res, false);
         } else if (res.status === 'already_claimed') {
@@ -1259,9 +1345,9 @@ h1{
       });
   });
 
-  /* ---------- 3. ดาวน์โหลดหลักฐานการลงทะเบียน ---------- */
+  /* ---------- ดาวน์โหลดหลักฐานการลงทะเบียน ---------- */
   $('btn-slip').addEventListener('click', function () {
-    var W = 900, H = 1216, S = 2;               /* S = ความละเอียด 2 เท่า ให้ภาพคม */
+    var W = 900, H = 1216, S = 2;
     var cv = document.createElement('canvas');
     cv.width = W * S; cv.height = H * S;
     var g = cv.getContext('2d');
@@ -1270,17 +1356,13 @@ h1{
     var GOLD = '#C9AF79', SOFT = '#E7D6A8', DIM = 'rgba(237,231,218,.62)';
     var F = function (w, sz) { return w + ' ' + sz + 'px Sarabun, sans-serif'; };
 
-    /* พื้นหลัง */
     var bg = g.createLinearGradient(0, 0, W, H);
     bg.addColorStop(0, '#071016'); bg.addColorStop(.5, '#0A1014'); bg.addColorStop(1, '#05090C');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
-
-    /* กรอบทอง */
     g.strokeStyle = 'rgba(201,175,121,.42)'; g.lineWidth = 2;
     g.strokeRect(24, 24, W - 48, H - 48);
 
     var y = 0;
-
     function line(x1, x2, yy) {
       g.strokeStyle = 'rgba(201,175,121,.20)'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(x1, yy); g.lineTo(x2, yy); g.stroke();
@@ -1302,11 +1384,10 @@ h1{
 
       g.textAlign = 'center';
       g.font = F(700, 34); g.fillStyle = '#FFFFFF';
-      g.fillText('FLASH BACK PRE-ORDER', W / 2, y); y += 34;
+      g.fillText(EVENT.title + ' ' + EVENT.subtitle, W / 2, y); y += 34;
       g.font = F(600, 17); g.fillStyle = GOLD;
       g.fillText('ห ล ั ก ฐ า น ก า ร ล ง ท ะ เ บ ี ย น', W / 2, y); y += 56;
 
-      /* เลขอ้างอิง */
       g.fillStyle = 'rgba(201,175,121,.09)';
       g.strokeStyle = 'rgba(201,175,121,.38)'; g.lineWidth = 1.5;
       g.beginPath(); g.roundRect(80, y, W - 160, 118, 14); g.fill(); g.stroke();
@@ -1316,27 +1397,25 @@ h1{
       g.fillText($('done-ref').textContent, W / 2, y + 90);
       y += 178;
 
-      /* รายละเอียด */
       row('Username (EXEID)', maskName($('done-user').textContent), y); y += 56;
       row('AID',              $('done-aid').textContent,            y); y += 56;
       row('Server',           $('done-server').textContent,         y); y += 56;
-      row('Tier',              $('done-rank').textContent,           y); y += 56;
-      row('แพ็กเกจ',           $('done-tier').textContent,           y); y += 56;
-      row('Seed Point ที่ต้องใช้จ่าย', $('done-seed').textContent,   y); y += 56;
-      row('เวลาที่ลงทะเบียน',    $('done-time').textContent,          y); y += 74;
+      row('Tier',             $('done-rank').textContent,           y); y += 56;
+      row('แพ็กเกจ',          $('done-tier').textContent,           y); y += 56;
+      row('Seed Point ที่ต้องใช้จ่าย', $('done-seed').textContent,  y); y += 56;
+      row('เวลาที่ลงทะเบียน',   $('done-time').textContent,          y); y += 74;
 
-      /* กล่องเตือนสีแดง */
       g.fillStyle = 'rgba(214,48,80,.17)';
       g.strokeStyle = 'rgba(255,90,120,.62)'; g.lineWidth = 2;
       g.beginPath(); g.roundRect(80, y, W - 160, 124, 14); g.fill(); g.stroke();
       g.textAlign = 'center'; g.fillStyle = '#FFD9E0'; g.font = F(600, 20);
       g.fillText('หากยอด Seed Point ไม่เพียงพอ', W / 2, y + 42);
       g.fillText('จะถือว่าการ Pre-Order ถูกยกเลิกทันที', W / 2, y + 72);
-      g.fillText('ในวันที่ 9 พฤศจิกายน 12.00 น. เป็นต้นไป', W / 2, y + 102);
+      g.fillText('ในวันที่ ' + EVENT.deductAt + ' เป็นต้นไป', W / 2, y + 102);
       y += 168;
 
       g.font = F(400, 17); g.fillStyle = 'rgba(237,231,218,.42)';
-      g.fillText('ระบบจะหัก Seed Point อัตโนมัติ วันที่ 9 พฤศจิกายน 2026 เวลา 12.00 น.', W / 2, y);
+      g.fillText('ระบบจะหัก Seed Point อัตโนมัติ วันที่ ' + EVENT.deductAt, W / 2, y);
       g.fillText('เอกสารนี้สร้างโดยระบบอัตโนมัติ · TOSM Extreme', W / 2, y + 28);
 
       cv.toBlob(function (blob) {
@@ -1349,7 +1428,6 @@ h1{
       }, 'image/png');
     }
 
-    /* รอฟอนต์ไทยโหลดเสร็จก่อนวาด ไม่งั้นตัวหนังสือจะเพี้ยน */
     var start = function () {
       var img = new Image();
       img.onload  = function () { draw(img); };
@@ -1361,14 +1439,12 @@ h1{
     } else { start(); }
   });
 
-  /* กด Enter ในหน้าตรวจสอบสิทธิ์ = กดปุ่ม */
   ['f-user', 'f-aid'].forEach(function (id) {
     $(id).addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); $('btn-check').click(); }
     });
   });
 
-  /* ปุ่ม "ลองใหม่อีกครั้ง" */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]');
     if (t) go(t.dataset.go);
